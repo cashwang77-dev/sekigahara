@@ -2233,7 +2233,7 @@ async function startRetreat(diff){
   state.peak.W=sz.troops;
   buildBoard();
   const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.id='exitZone';
-  g.innerHTML=EXIT.map(([c,r])=>{const [x,y]=px(c,r);return `<polygon points="${hexPts(x,y)}" fill="rgba(229,185,60,.32)" stroke="#c99a2c" stroke-width="2"/>`;}).join('')+(()=>{const [x,y]=px(9,13);return `<text x="${x}" y="${y-30}" text-anchor="middle" class="lbl big" style="fill:#7a5a10">出口</text>`})();
+  g.innerHTML=EXIT.map(([c,r])=>{const [x,y]=px(c,r);return `<polygon points="${hexPts(x,y)}" fill="rgba(229,185,60,.32)" stroke="#c99a2c" stroke-width="2"/>`;}).join('')+(()=>{const [x,y]=px(9,13);return `<text x="${x}" y="${y-30}" text-anchor="middle" class="lbl big" style="fill:#7a5a10">${LANG==='en'?'Exit':'出口'}</text>`})();
   svg.appendChild(g);
   setMode('climax');syncAudioBtns();document.getElementById('herald').innerHTML='';
   log(_L('未刻，小早川秀秋倒戈。大谷、宇喜多、小西、石田相繼潰走。'),'k');
