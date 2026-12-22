@@ -2090,7 +2090,7 @@ function showHelp(){
   <p><b>陣形</b>（右下角方塊）：每支部隊在<b>移動前</b>可切換，效果持續到下次變更。</p>
   <table style="width:100%;border-collapse:collapse;font-size:14px;margin:-4px 0 12px">${Object.keys(ST).map(k=>`<tr style="border-top:1px solid #d9cdb0"><td style="padding:4px 6px;white-space:nowrap"><b>${ST[k].n}</b></td><td style="padding:4px 6px;text-align:left">${ST[k].d}</td></tr>`).join('')}</table>
   <p><b>絕技</b>：名將各有一招一場限用一次的絕技，點選部隊即可查看與發動：</p>
-  <table style="width:100%;border-collapse:collapse;font-size:13.5px;margin:-4px 0 12px">${Object.keys(SK).map(id=>_L`<tr style="border-top:1px solid #d9cdb0"><td style="padding:4px 6px;white-space:nowrap">${UDEF.find(d=>d[0]===id)[1]}<br><b>「${SK[id].n}」</b></td><td style="padding:4px 6px;text-align:left">${SK[id].d}</td></tr>`).join('')}</table>
+  <table style="width:100%;border-collapse:collapse;font-size:13.5px;margin:-4px 0 12px">${Object.keys(SK).filter(id=>UDEF.some(d=>d[0]===id)).map(id=>_L`<tr style="border-top:1px solid #d9cdb0"><td style="padding:4px 6px;white-space:nowrap">${UDEF.find(d=>d[0]===id)[1]}<br><b>「${SK[id].n}」</b></td><td style="padding:4px 6px;text-align:left">${SK[id].d}</td></tr>`).join('')}</table>
   <p><b>一騎討</b>：兩位有立繪的名將部隊相鄰時，攻擊預估中會出現「一騎討！」按鈕（每位武將一場限一次）。每合從猛攻、格擋、虛招中選一招：猛攻破虛招、虛招破格擋、格擋破猛攻。對手的架勢約七成可信，武力越高傷害越大。敗者部隊士氣-35、兵力-6%，勝者士氣+20。敵將也可能向你挑戰。</p>
   <p><b>決斷事件</b>：戰鬥中部分事件需要你親自決斷——福島爭先鋒、吉川的密使、金吾的使者、島津拒絕出兵……不同選擇帶來不同結果。</p>
   <p><b>戰功印章</b>：以不同方式取勝可蒐集 16 枚印章，結局會評定「特・甲・乙・丙」與首功武將。</p>
