@@ -1607,7 +1607,7 @@ async function checkRout(u){
       const poem=POEM[u.id]?`<div class="poem"><div class="jp">${POEM[u.id].jp}</div><div class="zh">${POEM[u.id].zh}</div></div>`:'';
       await evt(_L`${u.name} 潰走`,SN[u.side]+_L('損失一支部隊'),`<p>${lines[u.id]||_L`${u.name}隊兵力折損、軍心潰散，已無法再戰。`}</p>${poem}`,u,u.id==='otani'?_L('辭世'):null,{otani:'otani',shimazu:'shimazu',sakon:'sakon'}[u.id]);
     }
-    if(!state.over&&!['otani','sakon','mori','momo','gifu','ueda','uedaE','otsu'].includes(state.mode)&&!(KM()&&!state.kobaDone)){const s=u.side;if(sideStr(s,true)<state.peak[s]*0.35) await gameOver(other(s),'collapse');}
+    if(!state.over&&!(['otani','sakon','mori','momo'].includes(state.mode)||MAPMODE(state.mode))&&!(KM()&&!state.kobaDone)){const s=u.side;if(sideStr(s,true)<state.peak[s]*0.35) await gameOver(other(s),'collapse');}
   }
 }
 function rally(u,side){
@@ -3813,12 +3813,13 @@ if(AUTO&&/daily=([\d-]+)/.test(location.search)){DAILY=dailyOf(location.search.m
       <div class="hint" style="font-size:13px">紀錄存在這個瀏覽器裡。想跟朋友比，打完按「複製今日成績」貼給他們。</div>`,[[_L('關閉'),0]],'scroll');};
 })();
 if(AUTO&&/kpick=/.test(location.search)){startKoba(1);}
-else if(AUTO&&/scn=(\w+)/.test(location.search)){startScn(location.search.match(/scn=(\w+)/)[1],1);}
+else if(AUTO&&/scn=(\w+)/.test(location.search)){const m=location.search.match(/scn=(\w+)/)[1];if(SCN[m])startScn(m,1);}   // 戰役集的關卡由 campaign.js 自己啟動
 else if(AUTO&&/retreat=1/.test(location.search)){startRetreat(1);}
 else if(AUTO){startGame(/side=W/.test(location.search)?'W':'E',1);}
 else if(VIEW){startGame(VIEW,1);}
 </script>
 <script src="three.min.js"></script>
+<script src="campaign.js?v=1"></script>
 <script src="prelude.js"></script>
 <script src="battle3d.js"></script>
 </body>

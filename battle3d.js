@@ -471,7 +471,7 @@ function init() {
 let pr = 1, slow = 0, lastT = 0, cw = 0, ch = 0;
 function resize() { const w = root.clientWidth, h = root.clientHeight; if (w === cw && h === ch || !w || !h) return; cw = w; ch = h; gl.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); scene.userData.pt.material.uniforms.h.value = h * pr / (2 * Math.tan(cam.fov * Math.PI / 360)); }
 function loop(t) {
-  raf = requestAnimationFrame(loop); if (!on || !ok || document.hidden || $('game').classList.contains('hidden')) { lastT = t; return; }
+  raf = requestAnimationFrame(loop); if (!on || !ok || document.hidden || document.getElementById('act') || $('game').classList.contains('hidden')) { lastT = t; return; }
   const rdt = (t - lastT) / 1000, dt = Math.min(.05, rdt); lastT = t; time += dt; U_TIME.value = time; resize(); if (!cw) return;
   if (rdt > .04 && rdt < .5) { if (++slow > 90 && pr > .8) { slow = 0; pr = Math.max(.8, pr * .8); gl.setPixelRatio(pr); cw = 0; if (gl.shadowMap.enabled && pr < 1.1) { gl.shadowMap.autoUpdate = false; } } } else slow = Math.max(0, slow - .5);
   if (cineT > 0 && (cineT -= dt) <= 0) cineEnd(); if (intro > 0 && (intro -= dt) <= 0) setW(ownView(), 1.8);
