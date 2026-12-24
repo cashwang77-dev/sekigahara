@@ -443,7 +443,7 @@ button{font-family:inherit;cursor:pointer}
 .t-bar .t-opts{margin:0}
 .t-bar .big-btn{padding:10px 30px;font-size:18px}
 .t-pick{font-weight:700;color:var(--west);font-size:14.5px}
-@media(max-width:600px){#guide{font-size:13.5px;bottom:8px;padding:6px 12px}.t-bar{gap:6px}.t-bar .big-btn{width:100%}}
+@media(max-width:600px){#guide{font-size:13.5px;bottom:8px;padding:6px 12px}.t-bar{gap:6px}.t-bar .big-btn{width:100%}.t-bar.idle{display:none}.t-first .big-btn{width:100%;font-size:20px;padding:15px 8px;letter-spacing:.12em}}
 @media(prefers-reduced-motion:reduce){.unit.ready .ubody>circle,#endBtn.pulse{animation:none}}
 
 /* v14 前哨戰 */
@@ -3271,9 +3271,9 @@ cta.innerHTML=_L`<button class="big-btn" id="firstBtn">第一次玩？從這裡�
 sides.parentNode.insertBefore(cta,sides);
 document.getElementById('firstBtn').onclick=()=>{auInit();musicStart();startScn('vanguard',0);};
 const sb=document.getElementById('startBtn'),bar=sb.parentNode,opts=document.querySelector('.t-opts');
-const fb=document.createElement('div');fb.className='t-bar';sides.parentNode.insertBefore(fb,bar);fb.appendChild(opts);fb.appendChild(sb);
+const fb=document.createElement('div');fb.className='t-bar idle';sides.parentNode.insertBefore(fb,bar);fb.appendChild(opts);fb.appendChild(sb);
 const sel0=document.createElement('div');sel0.className='t-pick';sel0.textContent=_L('↑ 先點一張卡片選擇戰場');fb.insertBefore(sel0,sb);
-document.querySelectorAll('.side-card').forEach(c=>c.addEventListener('click',()=>{const h=c.querySelector('h2');sel0.textContent=_L('已選：')+(h?h.textContent:'');}));
+document.querySelectorAll('.side-card').forEach(c=>c.addEventListener('click',()=>{fb.classList.remove('idle');const h=c.querySelector('h2');sel0.textContent=_L('已選：')+(h?h.textContent:'');}));
 })();
 /* ================= v14 關原前哨戰：新戰場（2026-11-12）=================
    換地圖的劇本：岐阜城之戰（東軍）、上田合戰（西軍・真田／東軍・秀忠）、大津城之戰（西軍・立花）
