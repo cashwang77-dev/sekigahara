@@ -3050,7 +3050,7 @@ Object.assign(SCN,{
     rankTxt:_L('評定：擊潰毛利隊「特」；守住且造成傷亡 ≥10000「甲」、其餘「乙」；失敗但造成傷亡 ≥10000「丙」。')}
 });
 {const _ss=startScn;startScn=async function(mode,diff){
-  const S=SCN[mode];if(!S||!S.x)return _ss(mode,diff);
+  const S=SCN[mode];if(!S||!S.x)return _ss(mode,diff);if(!AUTO)window.GSTAT&&GSTAT('start');
   document.getElementById('title').classList.add('hidden');
   document.getElementById('game').classList.remove('hidden');
   newGame(S.side,diff);
@@ -3167,7 +3167,7 @@ function netApply(m){
   const first=!state;
   const sid=sel&&sel.id,pid=pend&&pend.id;
   units=m.u;state=m.s;state.player=NET.side==='K'&&state.kobaDone?state.kobaRes:NET.side;state.net=1;
-  if(first){document.getElementById('title').classList.add('hidden');document.getElementById('game').classList.remove('hidden');buildBoard();setMode('battle');syncAudioBtns();}
+  if(first){window.GSTAT&&GSTAT('start');document.getElementById('title').classList.add('hidden');document.getElementById('game').classList.remove('hidden');buildBoard();setMode('battle');syncAudioBtns();}
   NET.wait=false;busy=!myPh()||!state.netWait||!!state.over;
   sel=sid?U(sid):null;pend=pid?U(pid):null;
   if(sel&&mineU(sel)&&sel.state==='active'&&myPh()){R=sel.moved?new Map():reach(sel);TG=targets(sel);}else{R=new Map();TG=[];if(sel&&sel.state!=='active')sel=null;}
@@ -3640,7 +3640,7 @@ Object.assign(SK,{
 });
 const MAPMODE=m=>!!(SCN[m]&&SCN[m].map);
 {const _ss=startScn;startScn=async function(mode,diff){
-  const S=SCN[mode];if(!S||!S.map)return _ss(mode,diff);
+  const S=SCN[mode];if(!S||!S.map)return _ss(mode,diff);if(!AUTO)window.GSTAT&&GSTAT('start');
   document.getElementById('title').classList.add('hidden');
   document.getElementById('game').classList.remove('hidden');
   setMap(MAPS[S.map]);
