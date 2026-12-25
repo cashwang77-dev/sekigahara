@@ -513,6 +513,8 @@ function _Ldom(root){const CJK=/[\u3000-\u30ff\u4e00-\u9fff\uff00-\uffef]/,INL=/
   if(LANG==='dump'){const p=document.createElement('pre');p.id='i18nKeys';p.textContent=JSON.stringify(keys.concat([document.title,...[...document.head.querySelectorAll('meta[name=description],meta[property^="og:"]')].map(m=>m.getAttribute('content')).filter(c=>CJK.test(c))]));document.body.appendChild(p);}}
 </script>
 <script src="stats.js?v=2" data-game="sekigahara"></script>
+<script src="plaza.js?v=204ee530"></script>
+<script src="plaza-game.js?v=93019b58"></script>
 </head>
 <body>
 
@@ -590,7 +592,8 @@ function _Ldom(root){const CJK=/[\u3000-\u30ff\u4e00-\u9fff\uff00-\uffef]/,INL=/
   </div>
   <div style="text-align:center;margin-top:16px">
     <button class="big-btn" id="startBtn" disabled>請選擇陣營</button>
-    <div style="margin-top:10px"><button class="link-btn" id="helpBtn0">遊戲說明</button><button class="link-btn t-ach" id="achBtn">戰功印章</button></div>
+    <div style="margin-top:10px"><button class="link-btn" id="helpBtn0">遊戲說明</button><button class="link-btn t-ach" id="achBtn">戰功印章</button><button class="link-btn" id="campBtn" hidden>軍帖</button></div>
+    <script>if(window.PLAZA&&PLAZA.on){const b=document.getElementById('campBtn');b.hidden=false;b.textContent=LANG==='en'?'Camp notes':'軍帖';b.onclick=()=>PLAZA.open(PZ_CAMP)}</script>
   </div>
   <div class="t-foot">建議開啟聲音遊玩　・　手機直向橫向皆可，地圖可左右滑動<br><a href="https://cashkingw.blogspot.com/search/label/%E9%97%9C%E5%8E%9F%E4%B9%8B%E6%88%B0" target="_blank" rel="noopener" style="color:var(--west);font-weight:700">關原之戰史實解析與攻略 →</a>　<a href="https://cashkingw.blogspot.com/" target="_blank" rel="noopener" style="color:var(--muted)">Cash城</a><div style="margin-top:12px"><a href="https://ko-fi.com/cash703856" target="_blank" rel="noopener" style="display:inline-block;padding:7px 18px;border:1.5px solid var(--gold);color:var(--ink);text-decoration:none;font-weight:700;letter-spacing:.1em;background:#fff8e6">☕ 喜歡這個遊戲？請作者喝杯咖啡</a></div></div>
 </section>
@@ -2084,6 +2087,7 @@ async function gameOver(winner,why){
   const na=state.newAch.filter(id=>ACH.some(a=>a[0]===id));
   const achTxt=na.length?_L`<p><b>本場獲得戰功印章：</b>${na.map(id=>_L('「')+ACH.find(a=>a[0]===id)[1]+_L('」')).join(_L('、'))}（累計 ${achCount()}/${ACH.length}）</p>`:_L`<p style="font-size:13.5px;color:var(--muted)">戰功印章累計 ${achCount()}/${ACH.length}</p>`;
   BATTLE={main:1,head:`${SN[winner]} ${grade}`,sub:winner===P?_L('勝利'):_L('敗北'),side:P,rank,diff:DIFF[state.diff].n,time:timeStr(Math.min(state.turn,16)),mvp:mine&&mine.dealt?mine.name:'',kills:state.kills[P]};
+  if(!AUTO&&window.PZ_SEKI)setTimeout(()=>PZ_SEKI(winner),0);
   const res=await modal(_L`${sceneImg(winner==='E'?'winE':'winW')}<div class="mhead">${winCrest}<div><h2 class="${winner==='E'?'res-e':'res-w'}">${SN[winner]} ${grade}</h2><div class="mt" style="margin:0">${winner===P?_L('你贏了！'):_L('你輸了……')}・${DIFF[state.diff].n}難度・${timeStr(Math.min(state.turn,16))}</div></div></div>
     <p>${reason}</p><div class="quote">${voice}</div>
     <table><tr><th></th><th>東軍</th><th>西軍</th></tr>
