@@ -512,7 +512,7 @@ function _Ldom(root){const CJK=/[\u3000-\u30ff\u4e00-\u9fff\uff00-\uffef]/,INL=/
     h.querySelectorAll('meta[name=description],meta[property^="og:"]').forEach(m=>{const c=m.getAttribute('content');if(CJK.test(c)){const e=sw(c);if(e!=null)m.setAttribute('content',e)}});}
   if(LANG==='dump'){const p=document.createElement('pre');p.id='i18nKeys';p.textContent=JSON.stringify(keys.concat([document.title,...[...document.head.querySelectorAll('meta[name=description],meta[property^="og:"]')].map(m=>m.getAttribute('content')).filter(c=>CJK.test(c))]));document.body.appendChild(p);}}
 </script>
-<script src="stats.js?v=1" data-game="sekigahara"></script>
+<script src="stats.js?v=2" data-game="sekigahara"></script>
 </head>
 <body>
 
