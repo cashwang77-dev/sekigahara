@@ -2602,7 +2602,7 @@ const bgmOn=()=>BGM.ok&&BGM.cur&&BGM.el[BGM.cur]&&!BGM.el[BGM.cur].paused;
   AU.wind.g.gain.setTargetAtTime(AU.mode==='fog'?.05:.015,now,1.5);AU.rumble.g.gain.setTargetAtTime(0,now,1.5);AU.drone.gain.setTargetAtTime(0,now,1.5);
 };}
 /* ---------- 音效音檔（2026-10-29）：audio/sfx/<名>.mp3 解碼成 AudioBuffer 走 AU.sfx；沒載入就用原本的合成音 ---------- */
-const SFXF={gun:.9,cannon:1,horn:.8,roar:.75,clash:.85,horse:.8};   // 名稱：音量
+const SFXF={gun:.9,cannon:1};   // 名稱：音量
 const SFXB={};
 function sfxLoad(){
   if(sfxLoad.done||!AU.c)return;sfxLoad.done=true;
