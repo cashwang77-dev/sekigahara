@@ -517,6 +517,30 @@ function _Ldom(root){const CJK=/[\u3000-\u30ff\u4e00-\u9fff\uff00-\uffef]/,INL=/
 <script src="plaza-game.js?v=93019b58"></script>
 </head>
 <body>
+<script>
+/* 第一次打開：不看標題，直接進「霧中的先陣」（主程式最後一段接手）。這裡先判斷並把標題藏起來，才不會閃一下。
+   有任何遊玩紀錄、帶著邀請／指定戰場的網址，或瀏覽器不能存紀錄時，照舊顯示標題。 */
+window.FIRST1=(()=>{try{
+  if(/[?&](auto|view|join|pre|scn|daily|title)=/.test(location.search))return false;
+  const L=localStorage;if(L.getItem('gs-sekigahara'))return false;
+  for(let i=0;i<L.length;i++){const k=L.key(i);if(/^seki/.test(k)&&!/^seki(Lang|ZoomHint|B3Hint)$/.test(k))return false;}
+  L.setItem('sekiProbe','1');L.removeItem('sekiProbe');return true;
+}catch(e){return false}})();
+if(FIRST1){document.documentElement.classList.add('first1');setTimeout(()=>document.documentElement.classList.remove('first1'),15000);}   // 主程式沒載入成功時，標題仍會出現
+</script>
+<style>
+.first1 #title{display:none}
+.first1 body::before{content:"慶長五年九月十五日　關原　濃霧";position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-size:20px;letter-spacing:.2em;color:#d9c9a3;background:#15100c;z-index:1;animation:f1in 1.2s both}
+.first1:lang(en) body::before{content:"Sekigahara, 1600. Heavy fog.";letter-spacing:.06em}
+@keyframes f1in{from{opacity:0;filter:blur(8px)}to{opacity:1;filter:none}}
+.f1 .mbtns{justify-content:space-between}
+.f1 .goal1{font-size:19px;line-height:1.7;margin:14px 0 4px}
+.f1 .lang1{margin-left:auto;align-self:flex-start;white-space:nowrap;background:none;border:0;color:var(--muted);text-decoration:underline;font-size:14px;padding:4px;cursor:pointer}
+@media(orientation:landscape) and (max-height:540px){.f1 .scene{aspect-ratio:auto;height:84px}.f1 .scene img{object-position:50% 30%}.f1 .goal1{font-size:16px;margin:8px 0 0}#mcard.f1{max-width:640px;padding-top:12px;padding-bottom:12px}}
+#mcard.f1{animation:f1card .7s cubic-bezier(.2,.8,.3,1) both}
+@keyframes f1card{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#mcard.f1,.first1 body::before{animation:none}}
+</style>
 
 <section id="title" style="position:relative"><button id="langBtn" onclick="try{localStorage.setItem('sekiLang',LANG==='en'?'zh':'en')}catch(e){};location.search=location.search.replace(/([?&])lang=\w+&?/,'$1')" style="position:absolute;right:12px;top:10px;z-index:5;background:#fff8e6;border:1.5px solid var(--gold);color:var(--ink);font-weight:700;padding:4px 12px;font-size:14px"><script>document.write(LANG==='en'?'中文':'English')</script></button>
   <div class="t-key"><img src="img/key.jpg" alt=""></div>
@@ -3826,5 +3850,46 @@ else if(VIEW){startGame(VIEW,1);}
 <script src="campaign.js?v=1"></script>
 <script src="prelude.js"></script>
 <script src="battle3d.js"></script>
+<script>
+/* ================= 第一次玩：直接進戰場（2026-12-28）=================
+   入門劇本的新手版：開場就貼著宇喜多隊、宇喜多減為 6000 人、說明只留一句目標，並先幫玩家選好井伊隊。
+   標題的「第一次玩？」按鈕也用新手版；從卡片選「霧中的先陣」則是原本的版本。平台版（cgIntro）有自己的做法，這裡不插手。 */
+(()=>{
+  const root=document.documentElement,done=()=>root.classList.remove('first1');
+  if(AUTO||VIEW||typeof cgIntro==='function')return done();
+  const t=(z,e)=>LANG==='en'?e:z;let easy=false,intro=false;   // easy：這次載入都用新手版（再挑戰也是）；intro：下一個視窗換成短開場
+  const _up=updPeak;updPeak=function(){
+    if(easy&&state&&state.mode==='vanguard'&&!state.easy1){state.easy1=1;intro=true;
+      [['ii',4,6],['tadayoshi',5,5],['fukushima',5,7]].forEach(([i,c,r])=>Object.assign(U(i),{c,r}));
+      Object.assign(U('ukita'),{troops:6000,max:6000});}
+    return _up();};
+  const _m=modal;modal=function(html,btns,cls){
+    if(!intro||!state||state.mode!=='vanguard')return _m(html,btns,cls);
+    intro=false;return opening();};
+  async function opening(){
+    const p=_m(`${sceneImg('council')}<div class="mhead">${face('ii',72,'E')}<div><h2>${t('霧中的先陣','First Strike in the Fog')}</h2><div class="mt" style="margin:0">${t('一六〇〇年　關原','Sekigahara, 1600')}</div></div></div>
+      <p class="goal1">${t('你是井伊直政，帶著三支部隊。<br><b>六個回合內，讓宇喜多隊死傷比你多</b>，而且井伊隊不能潰走。','You are Ii Naomasa, leading three units.<br><b>Within 6 turns, hurt Ukita more than he hurts you</b>, and do not let your own unit break.')}</p>`,
+      [[t('看所有戰場','All battles'),0],[t('出陣！','Charge!'),1]],'scroll f1');
+    const b=document.createElement('button');b.className='lang1';b.textContent=t('English','中文');b.onclick=()=>document.getElementById('langBtn').click();
+    document.querySelector('#mcard .mhead').append(b);
+    const go=await p;
+    try{localStorage.setItem('sekiFirst','1')}catch(e){}   // 按了才算看過
+    if(!go){location.reload();return new Promise(()=>{});}
+    if(counted)counted();
+    auInit();musicStart();horn();
+    say(U('ii'),t('井伊直政，搶先一步了！','Ii Naomasa strikes first!'),true);gunfx(5);fxSmoke(U('ii'),4);await sleep(1100);
+    // 輪到玩家時先選好井伊隊，第一下就能點紅框的敵軍（這裡返回後 startTurn 會立刻鎖住操作，計時器要等它解鎖）
+    const s=state,tm=setInterval(()=>{if(state!==s||s.over||s.turn>1||sel)return clearInterval(tm);
+      if(!busy&&s.phase===s.player&&document.getElementById('modal').classList.contains('hidden')){clearInterval(tm);selectUnit(U('ii'));}},200);
+  }
+  let counted=null;
+  const run=()=>{easy=true;window.scrollTo(0,0);return startScn('vanguard',0);};
+  const fb=document.getElementById('firstBtn');if(fb)fb.onclick=()=>{auInit();musicStart();run();};
+  if(!window.FIRST1)return;
+  /* 統計的「開始」等玩家按下出陣才算，不然每個打開網頁的人都會被算成開始 */
+  const G=window.GSTAT;if(G){window.GSTAT=e=>{if(e!=='start')G(e)};counted=()=>{window.GSTAT=G;counted=null;G('start')};}
+  run();done();
+})();
+</script>
 </body>
 </html>

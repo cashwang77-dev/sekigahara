@@ -403,7 +403,7 @@ function hover(h) {
 const view = { x: 0, z: 0, d: 78, p: 52, yaw: 0 }, want = { ...view }; let home = null, cineT = 0, shk = 0, camK = 5, intro = 0;
 const lim = v => { v.d = cl(v.d, 11, 125); v.p = cl(v.p, 16, 84); const mxx = VW * K / 2, mz = VH * K / 2; v.x = cl(v.x, -mxx, mxx); v.z = cl(v.z, -mz, mz); return v; };
 function fitView(v = want) { const r = cv.clientWidth / Math.max(1, cv.clientHeight), t = Math.tan(cam.fov * Math.PI / 360); v.yaw = 0; v.p = r < 1 ? 60 : 55; v.x = 0; v.z = r < 1 ? 0 : 1.5; v.d = r < 1 ? 78 : Math.max(VW * K / 2 * .93 / (t * r), VH * K / 2 * 1.02 / t * .9); return lim(v); }
-function ownView() { const p = state.player, a = units.filter(u => u.side === p && u.state === 'active' && u.group !== 'reserve' && u.c >= 0), v = fitView({ ...want }); if (cv.clientWidth < 700 && a.length) { let x = 0, z = 0; a.forEach(u => { const [X, Z] = hexW(u.c, u.r); x += X; z += Z; }); v.x = x / a.length; v.z = z / a.length; v.d = cv.clientWidth < cv.clientHeight ? 62 : 46; } return lim(v); }
+function ownView() { const p = state.player, a = units.filter(u => u.side === p && u.state === 'active' && u.group !== 'reserve' && u.c >= 0), v = fitView({ ...want }); if ((cv.clientWidth < 700 || state.easy1) && a.length) { let x = 0, z = 0; a.forEach(u => { const [X, Z] = hexW(u.c, u.r); x += X; z += Z; }); v.x = x / a.length; v.z = z / a.length; v.d = cv.clientWidth < cv.clientHeight ? 62 : 46; } return lim(v); }
 const setW = (o, k = 5) => { Object.assign(want, o); lim(want); camK = k; };
 function applyCam(dt) {
   const k = 1 - Math.exp(-dt * camK * (cineT > 0 ? Math.max(1, SPEED) : 1)); for (const q of ['x', 'z', 'd', 'p']) view[q] += (want[q] - view[q]) * k; view.yaw = turnTo(view.yaw, want.yaw, k);
